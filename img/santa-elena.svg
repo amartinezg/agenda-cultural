@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" width="960" height="200" role="img" aria-label="Montañas verdes con flores de silleta">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe6f5"/>
+      <stop offset="1" stop-color="#eef6ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="200" fill="url(#sky)"/>
+  <circle cx="800" cy="52" r="22" fill="#ffd166"/>
+  <path d="M0 120 L90 70 L170 105 L260 48 L360 100 L450 62 L560 108 L650 58 L760 98 L850 66 L960 96 V200 H0 Z" fill="#9cc7a4"/>
+  <path d="M0 148 L110 102 L210 136 L320 92 L430 140 L540 100 L640 142 L740 104 L860 138 L960 112 V200 H0 Z" fill="#5f9e6e"/>
+  <path d="M0 176 Q160 140 320 168 T640 162 T960 158 V200 H0 Z" fill="#2f6b45"/>
+  <g>
+    <circle cx="90" cy="178" r="7" fill="#f4a259"/><circle cx="102" cy="172" r="6" fill="#e83f6f"/><circle cx="112" cy="181" r="7" fill="#ffd166"/>
+    <circle cx="250" cy="182" r="6" fill="#ffffff"/><circle cx="262" cy="175" r="7" fill="#e83f6f"/><circle cx="274" cy="183" r="6" fill="#f4a259"/>
+    <circle cx="470" cy="176" r="7" fill="#ffd166"/><circle cx="483" cy="170" r="6" fill="#8e5bd8"/><circle cx="494" cy="179" r="7" fill="#e83f6f"/>
+    <circle cx="690" cy="180" r="6" fill="#f4a259"/><circle cx="702" cy="173" r="7" fill="#ffffff"/><circle cx="714" cy="181" r="6" fill="#ffd166"/>
+    <circle cx="870" cy="176" r="7" fill="#e83f6f"/><circle cx="882" cy="170" r="6" fill="#ffd166"/><circle cx="893" cy="179" r="7" fill="#8e5bd8"/>
+  </g>
+</svg>

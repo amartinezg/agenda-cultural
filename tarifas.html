@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarifas de agua y gas de EPM · Agenda cultural gratuita</title>
+  <meta name="description" content="Tarifas residenciales de acueducto, alcantarillado y gas de EPM en Medellín, con datos abiertos de datos.gov.co.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="tarifas.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="demo-notice">Proyecto de práctica. Estas tarifas son datos reales publicados por EPM.</p>
+      <p class="site-title">Agenda cultural gratuita</p>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="main-nav__list">
+          <li><a href="index.html">Agenda</a></li>
+          <li><a href="tarifas.html" aria-current="page">Tarifas EPM</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="live-section" aria-labelledby="rates-title">
+      <h1 id="rates-title">Tarifas de agua y gas en Medellín</h1>
+      <p class="live-note"><span class="live-dot" aria-hidden="true"></span> Datos en vivo: se piden a datos.gov.co cada vez que cambias una opción. Hogares (sector residencial).</p>
+
+      <form class="filter-form" id="rates-form">
+        <div class="form-field">
+          <label for="rate-service">Servicio</label>
+          <select id="rate-service">
+            <option value="acueducto">Acueducto (agua)</option>
+            <option value="alcantarillado">Alcantarillado (aguas residuales)</option>
+            <option value="gas">Gas natural</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="rate-stratum">Estrato</label>
+          <select id="rate-stratum">
+            <option value="1">1 · bajo-bajo</option>
+            <option value="2">2 · bajo</option>
+            <option value="3">3 · medio-bajo</option>
+            <option value="4">4 · medio</option>
+            <option value="5">5 · medio-alto</option>
+            <option value="6">6 · alto</option>
+          </select>
+        </div>
+      </form>
+
+      <p id="rate-status" class="event-count" aria-live="polite"></p>
+      <div id="rate-result"></div>
+
+      <p class="source">Fuente: EPM, conjuntos
+        <a href="https://www.datos.gov.co/d/nfrm-mmfe">"Tarifas de acueducto y aguas residuales para hogares"</a> y
+        <a href="https://www.datos.gov.co/d/ekup-y869">"Tarifas de gas natural para hogares"</a>
+        en datos.gov.co · licencia CC BY-SA 4.0. Los valores se muestran tal como los publica EPM.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Proyecto de práctica · EstudIA 2026 · Programación Capa 2 Básico.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

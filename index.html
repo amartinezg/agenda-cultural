@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda cultural gratuita · Santa Elena y San Antonio de Prado</title>
+  <meta name="description" content="Eventos sin costo en Santa Elena y San Antonio de Prado, y espacios culturales de Medellín con datos abiertos.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="espacios.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <img class="site-banner" src="/img/santa-elena.svg" width="960" height="200"
+         alt="Ilustración: montañas verdes de Santa Elena con flores de silleta">
+    <div class="container">
+      <p class="demo-notice">Proyecto de práctica. Los eventos son ficticios; los espacios culturales y las tarifas son datos reales.</p>
+      <h1 class="site-title">Agenda cultural gratuita</h1>
+      <p class="site-tagline">Eventos sin costo en Santa Elena y San Antonio de Prado.</p>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="main-nav__list">
+          <li><a href="#upcoming">Próximos eventos</a></li>
+          <li><a href="#spaces">Espacios culturales</a></li>
+          <li><a href="Tarifas.html">Tarifas EPM</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="filters" class="filters" aria-labelledby="filters-title">
+      <h2 id="filters-title">Buscar por tipo</h2>
+      <form class="filter-form" action="#" method="get">
+        <div class="form-field">
+          <label for="event-type">Tipo de evento</label>
+          <select id="event-type" name="type">
+            <option value="all">Todos</option>
+            <option value="music">Música</option>
+            <option value="sport">Deporte</option>
+            <option value="workshop">Talleres</option>
+            <option value="walk">Caminatas</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="event-area">Corregimiento</label>
+          <select id="event-area" name="area">
+            <option value="all">Ambos</option>
+            <option value="santa-elena">Santa Elena</option>
+            <option value="san-antonio">San Antonio de Prado</option>
+          </select>
+        </div>
+        <button type="submit" class="button">Mostrar eventos</button>
+      </form>
+    </section>
+
+    <section id="upcoming" aria-labelledby="upcoming-title">
+      <h2 id="upcoming-title">Próximos eventos</h2>
+      <p id="event-count" class="event-count" aria-live="polite"></p>
+      <div id="event-list" class="event-grid"></div>
+      <noscript>
+        <p class="empty-state">Esta agenda necesita JavaScript para mostrar los eventos. Actívalo en tu navegador.</p>
+      </noscript>
+    </section>
+
+    <section id="spaces" class="live-section" aria-labelledby="spaces-title">
+      <h2 id="spaces-title">Espacios culturales de Medellín</h2>
+      <p class="live-note"><span class="live-dot" aria-hidden="true"></span> Datos en vivo: se piden a datos.gov.co cada vez que eliges un tipo.</p>
+      <div class="form-field form-field--inline">
+        <label for="space-type">Tipo de espacio</label>
+        <select id="space-type">
+          <option value="Museo / Entidad Museal">Museos</option>
+          <option value="Biblioteca">Bibliotecas</option>
+          <option value="Espacio para las Artes Escénicas">Artes escénicas</option>
+          <option value="Escuela de música">Escuelas de música</option>
+          <option value="Escuela de Danza">Escuelas de danza</option>
+        </select>
+      </div>
+      <p id="space-status" class="event-count" aria-live="polite"></p>
+      <div id="space-list" class="event-grid"></div>
+      <p class="source">Fuente: Ministerio de las Culturas, las Artes y los Saberes (SINIC), conjunto
+        <a href="https://www.datos.gov.co/d/te39-v28f">"Espacios de las Artes, las Culturas y los Saberes"</a>
+        en datos.gov.co · licencia CC BY-SA 4.0.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Proyecto de práctica · EstudIA 2026 · Programación Capa 2 Básico.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+/* =========================================================
+   Agenda cultural · versión para publicar (encuentro 9)
+   Grouped by responsibility: tokens > base > layout > components > utilities
+   Mobile first: base styles target narrow screens; ONE media query
+   adds columns when the CONTENT has room (not a specific phone model).
+   ========================================================= */
+
+/* ===== Tokens ===== */
+:root {
+  --color-text: #1f2328;
+  --color-muted: #59636e;
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-border: #c9ced6;
+  --color-accent: #1f5fbf;
+  --radius: 0.5rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;          /* respects the user's browser setting */
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1, h2, h3 { line-height: 1.2; }
+
+a { color: var(--color-accent); }
+
+/* Visible focus for keyboard users (tested in the peer review) */
+a:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ===== Layout ===== */
+.container {
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 var(--space-2);
+}
+
+/* ===== Components ===== */
+
+/* Header */
+.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 0 var(--space-2);
+}
+.site-header > .container { padding-top: var(--space-2); }
+
+/* Banner: width and height in the HTML keep its space even if the file fails to load */
+.site-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 12rem;
+  object-fit: cover;
+  background: #dfeee4;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+.site-title { font-size: 1.75rem; margin: 0; }
+.site-tagline { margin: 0.25rem 0 var(--space-2); color: var(--color-muted); }
+
+/* Main navigation: Flexbox (one dimension, wraps on narrow screens) */
+.main-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.main-nav__list a {
+  display: block;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  text-decoration: none;
+}
+.main-nav__list a[aria-current="page"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+/* Filter form: fields stack on narrow screens */
+.filters { margin-top: var(--space-3); }
+.filter-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.form-field select {
+  font: inherit;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.button {
+  font: inherit;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Event cards: Grid (two dimensions) */
+.event-grid {
+  display: grid;
+  grid-template-columns: 1fr;   /* one column by default */
+  gap: var(--space-2);
+}
+.event-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-2);
+}
+.event-card__title { margin: 0 0 var(--space-1); font-size: 1.25rem; }
+.event-card__meta { margin: 0; }
+.event-card__meta dt { font-weight: 600; }
+.event-card__meta dd { margin: 0 0 var(--space-1); }
+
+/* Card details added in session 03: type tag, count line, empty state */
+.event-card__tag {
+  display: inline-block;
+  margin: 0 0 var(--space-1);
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: #e8eefa;
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.event-count { margin: 0 0 var(--space-2); color: var(--color-muted); }
+
+/* Empty state: what happened + what to do next (never a blank area) */
+.empty-state {
+  grid-column: 1 / -1;          /* takes the whole row of the grid */
+  margin: 0;
+  padding: var(--space-2);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-muted);
+}
+
+/* Live data sections (datos.gov.co): a note, a status line, the source and its licence */
+.live-section {
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+main > .live-section:first-child { margin-top: 0; border-top: 0; }
+.live-section .filter-form { margin-bottom: var(--space-2); }
+.live-note { margin: 0 0 var(--space-2); color: var(--color-muted); }
+.live-dot {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.25rem;
+  border-radius: 50%;
+  background: #1a7f37;
+  vertical-align: 0.05em;
+}
+.form-field--inline { max-width: 22rem; margin-bottom: var(--space-2); }
+.space-card__address { margin: 0 0 var(--space-1); }
+.rate-card { max-width: 32rem; }
+.rate-card dd { font-variant-numeric: tabular-nums; }
+.source {
+  margin: var(--space-2) 0 0;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* Error: what happened + what to do. Never a blank area, never only colour */
+.load-error {
+  padding: var(--space-1) var(--space-2);
+  border-left: 4px solid #b42318;
+  background: #fdecea;
+  color: var(--color-text);
+}
+
+/* Footer */
+.site-footer {
+  margin-top: var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+/* ===== Utilities ===== */
+.demo-notice {
+  display: inline-block;
+  margin: 0 0 var(--space-1);
+  padding: 0.25rem var(--space-1);
+  background: #fff4ce;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+}
+
+/* ===== Responsive: when there is room for two cards side by side ===== */
+/* 40rem ≈ two cards of ~18rem + gap. Chosen from the content, not a device. */
+@media (min-width: 40rem) {
+  .event-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .filter-form {
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+}
